@@ -24,8 +24,6 @@ class GPIOController {
         this.cacheElements();
         this.setupEventListeners();
         this.loadTheme();
-        // this.createGPIOGrid();
-        // this.populateDropdowns();
         this.connectEventStream();
         this.refreshPinStatus();
         this.configurePin();
@@ -36,18 +34,8 @@ class GPIOController {
         this.elements = {
             // Header elements
             darkModeToggle: document.getElementById('darkModeToggle'),
-            // resetAllBtn: document.getElementById('resetAllBtn'),
             connectionStatus: document.getElementById('connectionStatus'),
             backendStatus: document.getElementById('backendStatus'),
-            // loops: document.getElementById('loops'),
-            
-            // GPIO grid
-            // gpioGrid: document.getElementById('gpioGrid'),
-            
-            // Configuration panel
-            // configPin: document.getElementById('configPin'),
-            // configurePinBtn: document.getElementById('configurePinBtn'),
-            // pullResistorGroup: document.getElementById('pullResistorGroup'),
             
             // Output control panel
             // outputPin: document.getElementById('outputPin'),
@@ -55,21 +43,6 @@ class GPIOController {
             // setLowBtn: document.getElementById('setLowBtn'),
             pulseBtn: document.getElementById('pulseBtn'),
             pulseDuration: document.getElementById('pulseDuration'),
-            
-            // // Input monitor panel
-            // inputPin: document.getElementById('inputPin'),
-            // inputValue: document.getElementById('inputValue'),
-            // toggleMonitorBtn: document.getElementById('toggleMonitorBtn'),
-            // inputEventLog: document.getElementById('inputEventLog'),
-            
-            // // PWM control panel
-            // pwmPin: document.getElementById('pwmPin'),
-            // pwmFrequency: document.getElementById('pwmFrequency'),
-            // pwmDutyCycle: document.getElementById('pwmDutyCycle'),
-            // dutyCycleValue: document.getElementById('dutyCycleValue'),
-            // pwmStatus: document.getElementById('pwmStatus'),
-            // startPwmBtn: document.getElementById('startPwmBtn'),
-            // stopPwmBtn: document.getElementById('stopPwmBtn'),
             
             // Activity log
             activityLog: document.getElementById('activityLog'),
@@ -81,29 +54,12 @@ class GPIOController {
     setupEventListeners() {
         // Header controls
         this.elements.darkModeToggle.addEventListener('click', () => this.toggleTheme());
-        // this.elements.resetAllBtn.addEventListener('click', () => this.resetAllPins());
-        
-        // Pin configuration
-        // this.elements.configurePinBtn.addEventListener('click', () => this.configurePin());
-        // document.querySelectorAll('input[name="pinMode"]').forEach(radio => {
-        //     radio.addEventListener('change', () => this.handleModeChange());
-        // });
         
         // Output control
         // this.elements.outputPin.addEventListener('change', () => this.handleOutputPinChange());
         // this.elements.setHighBtn.addEventListener('click', () => this.setOutput('high'));
         // this.elements.setLowBtn.addEventListener('click', () => this.setOutput('low'));
         this.elements.pulseBtn.addEventListener('click', () => this.sendPulse());
-        
-        // // Input monitor
-        // this.elements.inputPin.addEventListener('change', () => this.handleInputPinChange());
-        // this.elements.toggleMonitorBtn.addEventListener('click', () => this.toggleInputMonitor());
-        
-        // // PWM control
-        // this.elements.pwmPin.addEventListener('change', () => this.handlePwmPinChange());
-        // this.elements.pwmDutyCycle.addEventListener('input', () => this.updateDutyCycleDisplay());
-        // this.elements.startPwmBtn.addEventListener('click', () => this.startPWM());
-        // this.elements.stopPwmBtn.addEventListener('click', () => this.stopPWM());
         
         // Activity log
         this.elements.clearLogBtn.addEventListener('click', () => this.clearActivityLog());
@@ -120,10 +76,6 @@ class GPIOController {
                     e.preventDefault();
                     this.toggleTheme();
                     break;
-                // case 'r':
-                //     e.preventDefault();
-                //     this.resetAllPins();
-                //     break;
             }
         }
     }
@@ -158,168 +110,6 @@ class GPIOController {
         }
     }
     
-    //Gpio Pin grid
-    // createGPIOGrid() {
-    //     this.elements.gpioGrid.innerHTML = '';
-        
-    //     this.VALID_PINS.forEach(pin => {
-    //         const pinElement = document.createElement('div');
-    //         pinElement.className = 'gpio-pin';
-    //         pinElement.setAttribute('data-pin', pin);
-    //         pinElement.setAttribute('role', 'gridcell');
-    //         pinElement.setAttribute('tabindex', '0');
-    //         pinElement.setAttribute('aria-label', `GPIO Pin ${pin}`);
-            
-    //         pinElement.innerHTML = `
-    //             <div class="pin-number">GPIO ${pin}</div>
-    //             <div class="pin-mode"><i>NotSet</i></div>
-    //             <div class="pin-value">-</div>
-    //         `;
-            
-    //         pinElement.addEventListener('click', () => this.selectPinForConfig(pin));
-    //         pinElement.addEventListener('keydown', (e) => {
-    //             if (e.key === 'Enter' || e.key === ' ') {
-    //                 e.preventDefault();
-    //                 this.selectPinForConfig(pin);
-    //             }
-    //         });
-            
-    //         this.elements.gpioGrid.appendChild(pinElement);
-    //     });
-    // }
-    
-    //Pin Select
-    // selectPinForConfig(pin) {
-    //     this.elements.configPin.value = pin;
-    //     this.elements.configPin.focus();
-    // }
-    
-    //For dropdown mwnu
-    // populateDropdowns() {
-    //     // Configuration pin dropdown
-    //     this.elements.configPin.innerHTML = '<option value="">Select pin...</option>';
-    //     this.VALID_PINS.forEach(pin => {
-    //         const option = document.createElement('option');
-    //         option.value = pin;
-    //         option.textContent = `GPIO ${pin}`;
-    //         this.elements.configPin.appendChild(option);
-    //     });
-        
-    //     // PWM pin dropdown
-    //     this.elements.pwmPin.innerHTML = '<option value="">Select PWM pin...</option>';
-    //     this.PWM_PINS.forEach(pin => {
-    //         const option = document.createElement('option');
-    //         option.value = pin;
-    //         option.textContent = `GPIO ${pin}`;
-    //         this.elements.pwmPin.appendChild(option);
-    //     });
-        
-    //     // Add all pins to PWM dropdown for software PWM
-    //     this.VALID_PINS.forEach(pin => {
-    //         if (!this.PWM_PINS.includes(pin)) {
-    //             const option = document.createElement('option');
-    //             option.value = pin;
-    //             option.textContent = `GPIO ${pin} (Software)`;
-    //             this.elements.pwmPin.appendChild(option);
-    //         }
-    //     });
-    // }
-    
-    //Dropdown Update
-    // updateDropdowns() {
-    //     // Update output pin dropdown
-    //     const outputPins = Object.keys(this.pins).filter(pin => 
-    //         this.pins[pin].configured && this.pins[pin].mode === 'output'
-    //     );
-        
-    //     this.elements.outputPin.innerHTML = outputPins.length > 0 ? 
-    //         '<option value="">Select output pin...</option>' : 
-    //         '<option value="">No output pins configured</option>';
-            
-    //     outputPins.forEach(pin => {
-    //         const option = document.createElement('option');
-    //         option.value = pin;
-    //         option.textContent = `GPIO ${pin}`;
-    //         this.elements.outputPin.appendChild(option);
-    //     });
-        
-    //     // Update input pin dropdown
-    //     const inputPins = Object.keys(this.pins).filter(pin => 
-    //         this.pins[pin].configured && this.pins[pin].mode === 'input'
-    //     );
-        
-    //     this.elements.inputPin.innerHTML = inputPins.length > 0 ? 
-    //         '<option value="">Select input pin...</option>' : 
-    //         '<option value="">No input pins configured</option>';
-            
-    //     inputPins.forEach(pin => {
-    //         const option = document.createElement('option');
-    //         option.value = pin;
-    //         option.textContent = `GPIO ${pin}`;
-    //         this.elements.inputPin.appendChild(option);
-    //     });
-    // }
-    
-    // Handle pin mode change in configuration
-    // handleModeChange() {
-    //     const mode = document.querySelector('input[name="pinMode"]:checked').value;
-    //     this.elements.pullResistorGroup.style.display = mode === 'input' ? 'block' : 'none';
-    // }
-    
-    //Handles output pin selection change
-    
-    // handleOutputPinChange() {
-    //     const pin = this.elements.outputPin.value;
-    //     const hasPin = pin !== '';
-        
-    //     this.elements.setHighBtn.disabled = !hasPin;
-    //     this.elements.setLowBtn.disabled = !hasPin;
-    //     this.elements.pulseBtn.disabled = !hasPin;
-    // }
-    
-    // Handles input pin selection change
-    
-    // handleInputPinChange() {
-    //     const pin = this.elements.inputPin.value;
-    //     const hasPin = pin !== '';
-        
-    //     this.elements.toggleMonitorBtn.disabled = !hasPin;
-        
-    //     if (hasPin) {
-    //         this.updateInputValue(pin);
-    //         this.elements.toggleMonitorBtn.textContent = this.monitoredPins.has(pin) ? 'Stop Monitor' : 'Start Monitor';
-    //     } else {
-    //         this.elements.inputValue.textContent = '-';
-    //         this.elements.inputValue.className = 'value-indicator';
-    //         this.elements.toggleMonitorBtn.textContent = 'Start Monitor';
-    //     }
-    // }
-    
-    // Handles PWM pin selection change
-     
-    // handlePwmPinChange() {
-    //     const pin = this.elements.pwmPin.value;
-    //     const hasPin = pin !== '';
-        
-    //     this.elements.startPwmBtn.disabled = !hasPin;
-    //     this.elements.stopPwmBtn.disabled = !hasPin || !this.pwmStates[pin];
-        
-    //     if (hasPin && this.pwmStates[pin]) {
-    //         this.elements.pwmFrequency.value = this.pwmStates[pin].frequency;
-    //         this.elements.pwmDutyCycle.value = this.pwmStates[pin].duty_cycle;
-    //         this.updateDutyCycleDisplay();
-    //         this.elements.pwmStatus.textContent = `PWM Active: ${this.pwmStates[pin].frequency}Hz, ${this.pwmStates[pin].duty_cycle}%`;
-    //         this.elements.pwmStatus.classList.add('active');
-    //     } else {
-    //         this.elements.pwmStatus.textContent = 'PWM Stopped';
-    //         this.elements.pwmStatus.classList.remove('active');
-    //     }
-    // }
-
-    // Updates duty cycle display
-    // updateDutyCycleDisplay() {
-    //     this.elements.dutyCycleValue.textContent = this.elements.pwmDutyCycle.value;
-    // }
     
     // Connect to server-sent events stream
     connectEventStream() {
@@ -420,66 +210,6 @@ class GPIOController {
         }
     }
     
-    // Update GPIO pin display
-    // updatePinDisplay() {
-    //     Object.keys(this.pins).forEach(pin => {
-    //         const pinData = this.pins[pin];
-    //         const pinElement = document.querySelector(`[data-pin="${pin}"]`);
-            
-    //         if (pinElement) {
-    //             const modeElement = pinElement.querySelector('.pin-mode');
-    //             const valueElement = pinElement.querySelector('.pin-value');
-                
-    //             // Reset classes
-    //             pinElement.className = 'gpio-pin';
-                
-    //             if (pinData.configured) {
-    //                 pinElement.classList.add('configured');
-    //                 modeElement.textContent = pinData.mode.toUpperCase();
-                    
-    //                 if (pinData.mode === 'output') {
-    //                     pinElement.classList.add(pinData.value ? 'output-high' : 'output-low');
-    //                     valueElement.textContent = pinData.value ? 'HIGH' : 'LOW';
-    //                 } else if (pinData.mode === 'input') {
-    //                     pinElement.classList.add('input');
-    //                     if (pinData.value) {
-    //                         pinElement.classList.add('high');
-    //                     }
-    //                     valueElement.textContent = pinData.value ? 'HIGH' : 'LOW';
-                        
-    //                     // Add pull resistor info
-    //                     if (pinData.pull && pinData.pull !== 'off') {
-    //                         modeElement.textContent += ` (${pinData.pull.toUpperCase()})`;
-    //                     }
-    //                 }
-                    
-    //                 // Check for PWM
-    //                 if (pinData.pwm && pinData.pwm.active) {
-    //                     pinElement.classList.add('pwm-active');
-    //                     valueElement.textContent = `PWM ${pinData.pwm.duty_cycle}%`;
-    //                     this.pwmStates[pin] = pinData.pwm;
-    //                 }
-    //             } else {
-    //                 modeElement.innerHTML = '<i>Not Set</i>';
-    //                 valueElement.textContent = '-';
-    //             }
-    //         }
-    //     });
-        
-    //     // Update current input values
-    //     if (this.elements.inputPin.value) {
-    //         this.updateInputValue(this.elements.inputPin.value);
-    //     }
-    // }
-    
-    // Update input value display
-    // updateInputValue(pin) {
-    //     const pinData = this.pins[pin];
-    //     if (pinData && pinData.mode === 'input') {
-    //         this.elements.inputValue.textContent = pinData.value ? 'HIGH' : 'LOW';
-    //         this.elements.inputValue.className = `value-indicator ${pinData.value ? 'high' : 'low'}`;
-    //     }
-    // }
     
     // Configure a pin
     async configurePin() {
@@ -581,175 +311,6 @@ class GPIOController {
         }
     }
     
-    // // Toggle input monitoring
-    // async toggleInputMonitor() {
-    //     const pin = this.elements.inputPin.value;
-        
-    //     if (!pin) {
-    //         this.showError('Please select an input pin');
-    //         return;
-    //     }
-        
-    //     const isMonitoring = this.monitoredPins.has(pin);
-        
-    //     try {
-    //         const response = await fetch('/api/monitor', {
-    //             method: 'POST',
-    //             headers: {
-    //                 'Content-Type': 'application/json',
-    //             },
-    //             body: JSON.stringify({ 
-    //                 pin: parseInt(pin), 
-    //                 enable: !isMonitoring 
-    //             })
-    //         });
-            
-    //         if (!response.ok) {
-    //             const error = await response.json();
-    //             throw new Error(error.error || `HTTP ${response.status}`);
-    //         }
-            
-    //         if (isMonitoring) {
-    //             this.monitoredPins.delete(pin);
-    //             this.elements.toggleMonitorBtn.textContent = 'Start Monitor';
-    //         } else {
-    //             this.monitoredPins.add(pin);
-    //             this.elements.toggleMonitorBtn.textContent = 'Stop Monitor';
-    //         }
-            
-    //     } catch (error) {
-    //         this.showError(`Failed to toggle monitor: ${error.message}`);
-    //         this.logActivity(`Monitor toggle failed: ${error.message}`, 'error');
-    //     }
-    // }
-    
-    // Start PWM on selected pin
-    // async startPWM() {
-    //     const pin = this.elements.pwmPin.value;
-    //     const frequency = parseFloat(this.elements.pwmFrequency.value);
-    //     const dutyCycle = parseFloat(this.elements.pwmDutyCycle.value);
-        
-    //     if (!pin) {
-    //         this.showError('Please select a PWM pin');
-    //         return;
-    //     }
-        
-    //     if (frequency < 1 || frequency > 100000) {
-    //         this.showError('Frequency must be between 1 and 100000 Hz');
-    //         return;
-    //     }
-        
-    //     try {
-    //         const response = await fetch('/api/pwm', {
-    //             method: 'POST',
-    //             headers: {
-    //                 'Content-Type': 'application/json',
-    //             },
-    //             body: JSON.stringify({ 
-    //                 pin: parseInt(pin), 
-    //                 action: 'start',
-    //                 frequency: frequency,
-    //                 duty_cycle: dutyCycle
-    //             })
-    //         });
-            
-    //         if (!response.ok) {
-    //             const error = await response.json();
-    //             throw new Error(error.error || `HTTP ${response.status}`);
-    //         }
-            
-    //         this.pwmStates[pin] = { frequency, duty_cycle: dutyCycle };
-    //         this.elements.stopPwmBtn.disabled = false;
-    //         this.elements.pwmStatus.textContent = `PWM Active: ${frequency}Hz, ${dutyCycle}%`;
-    //         this.elements.startPwmBtn.textContent = 'Update PWM';
-    //         this.elements.pwmStatus.classList.add('active');
-            
-    //         await this.refreshPinStatus();
-            
-    //     } catch (error) {
-    //         this.showError(`Failed to start PWM: ${error.message}`);
-    //         this.logActivity(`PWM start failed: ${error.message}`, 'error');
-    //     }
-    // }
-    
-    // Stop PWM on selected pin
-    // async stopPWM() {
-    //     const pin = this.elements.pwmPin.value;
-        
-    //     if (!pin) {
-    //         this.showError('Please select a PWM pin');
-    //         return;
-    //     }
-        
-    //     try {
-    //         const response = await fetch('/api/pwm', {
-    //             method: 'POST',
-    //             headers: {
-    //                 'Content-Type': 'application/json',
-    //             },
-    //             body: JSON.stringify({ 
-    //                 pin: parseInt(pin), 
-    //                 action: 'stop'
-    //             })
-    //         });
-            
-    //         if (!response.ok) {
-    //             const error = await response.json();
-    //             throw new Error(error.error || `HTTP ${response.status}`);
-    //         }
-            
-    //         delete this.pwmStates[pin];
-    //         this.elements.stopPwmBtn.disabled = true;
-    //         this.elements.pwmStatus.textContent = 'PWM Stopped';
-    //         this.elements.startPwmBtn.textContent = 'Start PWM';
-    //         this.elements.pwmStatus.classList.remove('active');
-            
-    //         await this.refreshPinStatus();
-            
-    //     } catch (error) {
-    //         this.showError(`Failed to stop PWM: ${error.message}`);
-    //         this.logActivity(`PWM stop failed: ${error.message}`, 'error');
-    //     }
-    // }
-    
-    // Reset all pins to safe defaults
-    // async resetAllPins() {
-    //     if (!confirm('This will reset all configured pins to safe defaults. Continue?')) {
-    //         return;
-    //     }
-        
-    //     try {
-    //         const response = await fetch('/api/reset', {
-    //             method: 'POST',
-    //             headers: {
-    //                 'Content-Type': 'application/json',
-    //             }
-    //         });
-            
-    //         if (!response.ok) {
-    //             const error = await response.json();
-    //             throw new Error(error.error || `HTTP ${response.status}`);
-    //         }
-            
-    //         // Clear local state
-    //         this.monitoredPins.clear();
-    //         this.pwmStates = {};
-            
-    //         // Reset UI elements
-    //         this.elements.outputPin.value = '';
-    //         this.elements.inputPin.value = '';
-    //         this.elements.pwmPin.value = '';
-    //         this.handleOutputPinChange();
-    //         this.handleInputPinChange();
-    //         this.handlePwmPinChange();
-            
-    //         await this.refreshPinStatus();
-            
-    //     } catch (error) {
-    //         this.showError(`Failed to reset pins: ${error.message}`);
-    //         this.logActivity(`Pin reset failed: ${error.message}`, 'error');
-    //     }
-    // }
     
     // Log activity message (filtered for important events only)
     logActivity(message, level = 'info', timestamp = null) {
