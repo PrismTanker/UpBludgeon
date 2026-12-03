@@ -3,8 +3,8 @@
 #!/bin/bash
 IP=$(hostname -I | awk '{print $1}')
 Prt=5000
-PYTHON_SCRIPT="/usr/share/RaspiWebGPIO/app.py"
-SERVICE_NAME="raspiwebGPIO"
+PYTHON_SCRIPT="/usr/share/UpBludgeon/app.py"
+SERVICE_NAME="UpBludgeon"
 SERVICE_FILE="/etc/systemd/system/${SERVICE_NAME}.service"
 
 echo $(cd)
